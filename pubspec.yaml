@@ -40,6 +40,8 @@ dependencies:
   flutter_bloc: ^9.1.1
   firebase_core: ^4.3.0
   flutter_launcher_icons: ^0.14.4
+  shared_preferences: ^2.5.3
+  image_picker: ^1.2.1
 flutter_icons:
   android: true
   ios: true

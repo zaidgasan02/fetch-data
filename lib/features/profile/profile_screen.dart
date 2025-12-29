@@ -1,4 +1,6 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -7,7 +9,15 @@ class ProfilePage extends StatefulWidget {
   State<ProfilePage> createState() => _ProfilePageState();
 }
 
+Future<void> logout(BuildContext context) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.clear();
+  Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
+}
+
 class _ProfilePageState extends State<ProfilePage> {
+  final user = FirebaseAuth.instance.currentUser;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,18 +45,23 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  "Zaid Abu Alhija",
-                  style: TextStyle(
+
+                /// Name from Firebase
+                Text(
+                  user?.displayName ?? 'No Name',
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Color(0xFF4B0082),
                   ),
                 ),
-                const Text(
-                  "zaidabualhija@gmail.com",
-                  style: TextStyle(color: Colors.grey),
+
+                /// Email from Firebase
+                Text(
+                  user?.email ?? 'No Email',
+                  style: const TextStyle(color: Colors.grey),
                 ),
+
                 const SizedBox(height: 24),
 
                 _buildSectionTitle("My Account"),
@@ -55,17 +70,16 @@ class _ProfilePageState extends State<ProfilePage> {
 
                 const SizedBox(height: 16),
 
-                // قسم الإشعارات
                 _buildSectionTitle("Notifications"),
                 _buildTile(Icons.notifications_none, "Push Notifications"),
                 _buildTile(Icons.email_outlined, "Email Notifications"),
 
                 const SizedBox(height: 16),
 
-                // قسم المزيد
                 _buildSectionTitle("More"),
                 _buildTile(Icons.help_outline, "Help Center"),
                 _buildTile(Icons.info_outline, "About App"),
+
                 ListTile(
                   leading: const Icon(Icons.logout, color: Colors.red),
                   title: const Text(
@@ -73,7 +87,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     style: TextStyle(color: Colors.red, fontSize: 16),
                   ),
                   onTap: () {
-                  
+                    logout(context);
                   },
                 ),
               ],

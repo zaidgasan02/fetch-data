@@ -12,12 +12,19 @@ class Product {
     required this.price,
     required this.image,
   });
+    Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'description': description,
+        'price': price,
+        'image': image,
+      };
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
       id: json['id'],
-      title: json['title'],
-      description: json['description'],
+      title: json['title'] ?? '',
+      description: json['description'] ?? '',
       price: (json['price'] as num).toDouble(),
       image: json['image'] ?? '',
     );

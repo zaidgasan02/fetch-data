@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/images/Sans.png', height: 120),
+            Image.asset('assets/images/s1.png', height: 120),
             const SizedBox(height: 20),
             const CircularProgressIndicator(),
           ],
